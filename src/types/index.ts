@@ -1,3 +1,7 @@
+// Exportar todos los tipos de Caffito Agro
+export * from "./caffitoAgro";
+
+// Tipos legacy (mantener para compatibilidad si es necesario)
 export interface Product {
   id: string;
   name: string;

@@ -1,19 +1,21 @@
 import React, { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import InventarioMenu from "./InventarioMenu";
-import EstadisticasMenu from "./EstadisticasMenu";
 import AccountMenu from "./AccountMenu";
-import logo from "../assets/LogoCaffito.png";
+import logo from "../assets/Caffito_Agro.png";
 import {
   FaHome,
-  FaShoppingCart,
   FaCog,
-  FaUsers,
-  FaMoneyBillWave,
   FaBars,
   FaTimes,
+  FaPaw,
+  FaWeight,
+  FaBox,
+  FaUtensils,
+  FaHeartbeat,
+  FaBaby,
+  FaWarehouse,
+  FaHistory,
 } from "react-icons/fa";
-import { FaCashRegister } from "react-icons/fa6";
 
 const Navigation: React.FC = () => {
   const location = useLocation();
@@ -28,17 +30,23 @@ const Navigation: React.FC = () => {
 
     if (isActive) {
       if (path === "/") return `${baseClass} bg-blue-600 text-white`;
-      if (path === "/inventario")
-        return `${baseClass} bg-indigo-600 text-white`;
-      if (path === "/caja") return `${baseClass} bg-green-600 text-white`;
-      if (path === "/ventas") return `${baseClass} bg-purple-600 text-white`;
-      if (path === "/clientes") return `${baseClass} bg-pink-600 text-white`;
-      if (path === "/configuracion")
+      if (path === "/agro/animales")
+        return `${baseClass} bg-green-600 text-white`;
+      if (path === "/agro/pesos") return `${baseClass} bg-blue-600 text-white`;
+      if (path === "/agro/productos")
+        return `${baseClass} bg-purple-600 text-white`;
+      if (path === "/agro/dietas")
+        return `${baseClass} bg-orange-600 text-white`;
+      if (path === "/agro/sanidad") return `${baseClass} bg-red-600 text-white`;
+      if (path === "/agro/reproduccion")
+        return `${baseClass} bg-pink-600 text-white`;
+      if (path === "/agro/corrales")
         return `${baseClass} bg-yellow-600 text-white`;
-      if (path === "/gastos") return `${baseClass} bg-red-600 text-white`;
-      if (path === "/estadisticas")
-        return `${baseClass} bg-teal-600 text-white`;
-      if (path === "/cuenta") return `${baseClass} bg-orange-600 text-white`;
+      if (path === "/agro/historial-dietas")
+        return `${baseClass} bg-indigo-600 text-white`;
+      if (path === "/configuracion")
+        return `${baseClass} bg-gray-600 text-white`;
+      if (path === "/cuenta") return `${baseClass} bg-teal-600 text-white`;
       return `${baseClass} bg-gray-700 text-white`;
     }
 
@@ -63,26 +71,62 @@ const Navigation: React.FC = () => {
                   <span className="hidden xl:inline">Inicio</span>
                 </Link>
 
-                <InventarioMenu getNavItemClass={getNavItemClass} />
-
-                <Link to="/caja/cierres" className={getNavItemClass("/caja")}>
-                  <FaCashRegister className="w-5 h-5" />
-                  <span className="hidden xl:inline">Caja</span>
+                <Link
+                  to="/agro/animales"
+                  className={getNavItemClass("/agro/animales")}
+                >
+                  <FaPaw className="w-5 h-5" />
+                  <span className="hidden xl:inline">Animales</span>
                 </Link>
-                <Link to="/ventas" className={getNavItemClass("/ventas")}>
-                  <FaShoppingCart className="w-5 h-5" />
-                  <span className="hidden xl:inline">Ventas</span>
+                <Link
+                  to="/agro/pesos"
+                  className={getNavItemClass("/agro/pesos")}
+                >
+                  <FaWeight className="w-5 h-5" />
+                  <span className="hidden xl:inline">Pesos</span>
                 </Link>
-                <Link to="/clientes" className={getNavItemClass("/clientes")}>
-                  <FaUsers className="w-5 h-5" />
-                  <span className="hidden xl:inline">Clientes</span>
+                <Link
+                  to="/agro/productos"
+                  className={getNavItemClass("/agro/productos")}
+                >
+                  <FaBox className="w-5 h-5" />
+                  <span className="hidden xl:inline">Productos</span>
                 </Link>
-                <Link to="/gastos" className={getNavItemClass("/gastos")}>
-                  <FaMoneyBillWave className="w-5 h-5" />
-                  <span className="hidden xl:inline">Gastos</span>
+                <Link
+                  to="/agro/dietas"
+                  className={getNavItemClass("/agro/dietas")}
+                >
+                  <FaUtensils className="w-5 h-5" />
+                  <span className="hidden xl:inline">Dietas</span>
                 </Link>
-
-                <EstadisticasMenu getNavItemClass={getNavItemClass} />
+                <Link
+                  to="/agro/sanidad"
+                  className={getNavItemClass("/agro/sanidad")}
+                >
+                  <FaHeartbeat className="w-5 h-5" />
+                  <span className="hidden xl:inline">Sanidad</span>
+                </Link>
+                <Link
+                  to="/agro/reproduccion"
+                  className={getNavItemClass("/agro/reproduccion")}
+                >
+                  <FaBaby className="w-5 h-5" />
+                  <span className="hidden xl:inline">Reproducción</span>
+                </Link>
+                <Link
+                  to="/agro/corrales"
+                  className={getNavItemClass("/agro/corrales")}
+                >
+                  <FaWarehouse className="w-5 h-5" />
+                  <span className="hidden xl:inline">Corrales</span>
+                </Link>
+                <Link
+                  to="/agro/historial-dietas"
+                  className={getNavItemClass("/agro/historial-dietas")}
+                >
+                  <FaHistory className="w-5 h-5" />
+                  <span className="hidden xl:inline">Historial</span>
+                </Link>
               </div>
 
               {/* Desktop Account Menu */}
@@ -131,50 +175,71 @@ const Navigation: React.FC = () => {
               <span>Inicio</span>
             </Link>
 
-            <InventarioMenu
-              getNavItemClass={getNavItemClass}
-              showText
-              setIsMobileMenuOpen={setIsMobileMenuOpen}
-            />
+            <Link
+              to="/agro/animales"
+              className={getNavItemClass("/agro/animales")}
+              onClick={() => setIsMobileMenuOpen(false)}
+            >
+              <FaPaw className="w-5 h-5" />
+              <span>Animales</span>
+            </Link>
+            <Link
+              to="/agro/pesos"
+              className={getNavItemClass("/agro/pesos")}
+              onClick={() => setIsMobileMenuOpen(false)}
+            >
+              <FaWeight className="w-5 h-5" />
+              <span>Pesos</span>
+            </Link>
+            <Link
+              to="/agro/productos"
+              className={getNavItemClass("/agro/productos")}
+              onClick={() => setIsMobileMenuOpen(false)}
+            >
+              <FaBox className="w-5 h-5" />
+              <span>Productos</span>
+            </Link>
+            <Link
+              to="/agro/dietas"
+              className={getNavItemClass("/agro/dietas")}
+              onClick={() => setIsMobileMenuOpen(false)}
+            >
+              <FaUtensils className="w-5 h-5" />
+              <span>Dietas</span>
+            </Link>
+            <Link
+              to="/agro/sanidad"
+              className={getNavItemClass("/agro/sanidad")}
+              onClick={() => setIsMobileMenuOpen(false)}
+            >
+              <FaHeartbeat className="w-5 h-5" />
+              <span>Sanidad</span>
+            </Link>
+            <Link
+              to="/agro/reproduccion"
+              className={getNavItemClass("/agro/reproduccion")}
+              onClick={() => setIsMobileMenuOpen(false)}
+            >
+              <FaBaby className="w-5 h-5" />
+              <span>Reproducción</span>
+            </Link>
+            <Link
+              to="/agro/corrales"
+              className={getNavItemClass("/agro/corrales")}
+              onClick={() => setIsMobileMenuOpen(false)}
+            >
+              <FaWarehouse className="w-5 h-5" />
+              <span>Corrales</span>
+            </Link>
+            <Link
+              to="/agro/historial-dietas"
+              className={getNavItemClass("/agro/historial-dietas")}
+              onClick={() => setIsMobileMenuOpen(false)}
+            >
+              <FaHistory className="w-5 h-5" />
+              <span>Historial</span>
+            </Link>
 
-            <Link
-              to="/caja/cierres"
-              className={getNavItemClass("/caja")}
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              <FaCashRegister className="w-5 h-5" />
-              <span>Caja</span>
-            </Link>
-            <Link
-              to="/ventas"
-              className={getNavItemClass("/ventas")}
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              <FaShoppingCart className="w-5 h-5" />
-              <span>Ventas</span>
-            </Link>
-            <Link
-              to="/clientes"
-              className={getNavItemClass("/clientes")}
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              <FaUsers className="w-5 h-5" />
-              <span>Clientes</span>
-            </Link>
-            <Link
-              to="/gastos"
-              className={getNavItemClass("/gastos")}
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              <FaMoneyBillWave className="w-5 h-5" />
-              <span>Gastos</span>
-            </Link>
-
-            <EstadisticasMenu
-              getNavItemClass={getNavItemClass}
-              showText
-              setIsMobileMenuOpen={setIsMobileMenuOpen}
-            />
             <Link
               to="/configuracion"
               className={getNavItemClass("/configuracion")}

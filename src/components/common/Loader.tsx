@@ -3,7 +3,7 @@ import React from "react";
 interface LoaderProps {
   size?: "sm" | "md" | "lg";
   className?: string;
-  color?: "red" | "blue" | "green" | "yellow" | "purple" | "orange";
+  color?: "red" | "blue" | "green" | "yellow" | "purple" | "orange" | "brown";
 }
 
 const Loader: React.FC<LoaderProps> = ({
@@ -25,6 +25,7 @@ const Loader: React.FC<LoaderProps> = ({
     yellow: "fill-yellow-600",
     purple: "fill-purple-600",
     orange: "fill-orange-600",
+    brown: "fill-brown-600",
   };
   return (
     <div role="status" className={className}>

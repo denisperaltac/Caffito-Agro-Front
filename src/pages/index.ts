@@ -1,0 +1,9 @@
+// Exportar todas las páginas de Caffito Agro
+export { default as AnimalsPage } from "./AnimalsPage";
+export { default as WeightsPage } from "./WeightsPage";
+export { default as ProductsPage } from "./ProductsPage";
+export { default as DietsPage } from "./DietsPage";
+export { default as HealthPage } from "./HealthPage";
+export { default as ReproductionPage } from "./ReproductionPage";
+export { default as CorralsPage } from "./CorralsPage";
+export { default as DietHistoryPage } from "./DietHistoryPage";

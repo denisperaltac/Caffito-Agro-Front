@@ -19,7 +19,8 @@ type colorBottom =
   | "pink"
   | "gray"
   | "white"
-  | "black";
+  | "black"
+  | "brown";
 
 export const Button = ({
   color,
@@ -51,6 +52,8 @@ export const Button = ({
         return "bg-gray-500 hover:bg-gray-600";
       case "white":
         return "bg-white hover:bg-gray-200";
+      case "brown":
+        return "bg-brown-500 hover:bg-brown-600";
       default:
         return "bg-black hover:bg-gray-800";
     }
